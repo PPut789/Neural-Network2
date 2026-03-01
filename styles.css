@@ -1,0 +1,321 @@
+/* =========================
+   Theme Variables (Clean Dark)
+========================= */
+:root{
+  --bg: #0b1121;
+  --card: #151e32;
+  --accent: #3b82f6;
+  --text: #f8fafc;
+  --muted: #64748b;
+  --border: #1e293b;
+}
+
+/* =========================
+   Base
+========================= */
+*{ box-sizing: border-box; }
+
+body{
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.muted{ color: var(--muted); }
+
+/* =========================
+   Layout
+========================= */
+.topbar{
+  background: var(--card);
+  padding: 1.25rem 1rem;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+.topbar h1{
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--text);
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.container{
+  max-width: 800px; /* ลดความกว้างลงมานิดนึงให้ดูเป็นแอปมากขึ้น */
+  margin: 2rem auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* =========================
+   Card
+========================= */
+.card{
+  background: var(--card);
+  padding: 2rem;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+.card h2{
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text);
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+}
+
+/* =========================
+   Drag & Drop
+========================= */
+.drop-zone{
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 3rem 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all .2s ease;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.01);
+}
+.drop-zone:hover, .drop-zone.hover{
+  border-color: var(--accent);
+  background: rgba(59, 130, 246, 0.05);
+  color: var(--text);
+}
+
+/* =========================
+   Data Stat
+========================= */
+.data-stat-row{
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin: 1.5rem 0;
+  flex-wrap: wrap;
+}
+.stat-item{
+  font-size: 0.95rem;
+  color: var(--text);
+}
+.status-warning{ color: #f59e0b; }
+
+/* =========================
+   Table
+========================= */
+.table-container{
+  overflow-x: auto;
+  overflow-y: auto;
+  margin: 1rem 0;
+  max-height: 350px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+table{
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+th{
+  background: var(--bg);
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  font-weight: 500;
+}
+td{
+  border-bottom: 1px solid var(--border);
+  padding: 10px;
+  text-align: center;
+  color: #cbd5e1;
+}
+
+.table-actions{
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 15px;
+}
+
+/* =========================
+   Forms (Inputs)
+========================= */
+.grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+}
+
+.field label{
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+select, input, textarea{
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  box-sizing: border-box;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+select:focus, input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+select[multiple]{
+  min-height: 160px;
+  padding: 8px;
+}
+
+/* =========================
+   Buttons
+========================= */
+.actions{
+  display: flex;
+  gap: 12px;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.btn{
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all .2s ease;
+  white-space: nowrap;
+}
+
+.btn-primary{
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover{ 
+  background: #2563eb; 
+  transform: translateY(-1px);
+}
+
+.btn-ghost{
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-warn{
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+.btn-warn:hover{ background: rgba(239, 68, 68, 0.2); }
+
+/* =========================
+   Logs
+========================= */
+.log{
+  background: var(--bg);
+  padding: 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  height: 250px;
+  overflow-y: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: #34d399;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+/* =========================
+   Result Boxes
+========================= */
+.result{
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 8px;
+  display: block;
+}
+
+/* =========================
+   Dynamic Predict Grid
+========================= */
+.predict-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.predict-item label{
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+/* ===== Page Navigation ===== */
+.page { display: none; }
+.page.active { display: block; }
+
+.pager{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(11, 17, 33, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.tab{
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all .2s;
+}
+.tab:hover{ color: var(--text); }
+.tab.active{
+  color: #fff;
+  background: rgba(59, 130, 246, 0.15);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track { background: transparent; }

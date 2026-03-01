@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Neural Network Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Neural Network Playground</h1>
+      <div class="muted" style="margin-top:4px;">Dataset → Build → Train → Evaluate → Predict</div>
+    </div>
+  </header>
+
+  <nav class="pager">
+    <button class="tab active" data-go="0">1. Dataset</button>
+    <button class="tab" data-go="1" style="display:none;">Preprocessing</button>
+    <button class="tab" data-go="2">2. Build Model</button>
+    <button class="tab" data-go="3">3. Train</button>
+    <button class="tab" data-go="4">4. Visualization</button>
+    <button class="tab" data-go="5">5. Predict</button>
+  </nav>  
+
+  <main class="container">
+
+    <section class="card page active" data-page="0">
+      <h2>1. Upload Dataset</h2>
+
+      <div id="dropZone" class="drop-zone">
+        <p id="fileNameDisplay">Drag and drop CSV file here or <b>click to select</b></p>
+        <input id="fileInput" type="file" accept=".csv" hidden />
+      </div>
+
+      <div id="dataStat" class="data-stat-row" style="display:none;">
+        <div class="stat-item">Rows: <b id="metaRows">-</b></div>
+        <div class="stat-item">Features (X): <b id="metaNIn">-</b></div>
+        <div class="stat-item">Missing Values: <b id="missingCount" class="status-warning">0</b></div>
+        <div class="muted" style="width: 100%; font-size: 0.85rem; margin-top: 5px;">
+          *ระบบตั้งค่าให้ <b>คอลัมน์สุดท้าย</b> เป็นเป้าหมาย (Target) อัตโนมัติ
+        </div>
+      </div>
+
+      <div id="tableWrapper" style="display:none;">
+        <div class="table-container">
+          <table id="dataTable"></table>
+        </div>
+        <div class="table-actions">
+          <button id="btnCleanData" class="btn btn-warn" type="button">Clean Data (Remove Missing)</button>
+        </div>
+      </div>
+
+      <div class="actions" style="margin-top: 25px; justify-content: flex-end;">
+        <button class="tab btn btn-primary" data-go="2" type="button">Next: Build Model ➔</button>
+      </div>
+    </section>
+
+    <section class="card page" data-page="1" style="display:none !important;">
+      <select id="targetCol"></select>
+      <select id="featureCols" multiple></select>
+      <select id="missingStrategy"><option value="drop" selected></option></select>
+      <select id="scaling"><option value="none" selected></option></select>
+      <select id="encoding"><option value="auto" selected></option></select>
+      <input id="testSize" type="number" value="0.2" />
+      <select id="shuffle"><option value="true" selected></option></select>
+      <input id="seed" type="number" value="42" />
+      <button id="btnRunPreprocess"></button>
+      <button id="btnResetPreprocess"></button>
+      <ul id="preprocessSummaryList"></ul>
+    </section>
+
+    <section class="card page" data-page="2">
+      <h2>2. Model Architecture</h2>
+      <div class="grid">
+        <div class="field">
+          <label>Prediction Task</label>
+          <select id="task">
+            <option value="binary" selected>Binary (Predict 0 or 1)</option>
+            <option value="regression">Regression (Predict Numbers)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Model Complexity (Hidden Units)</label>
+          <input id="hidden" type="number" min="1" value="8" />
+        </div>
+
+        <div class="field">
+          <label>Training Epochs</label>
+          <input id="epochs" type="number" min="1" value="200" />
+        </div>
+      </div>
+
+      <div style="display: none;">
+        <select id="activation"><option value="tanh" selected></option></select>
+        <input id="lr" type="number" value="0.01" />
+        <select id="lossSelect"><option value="auto" selected></option></select>
+        <select id="metricSelect"><option value="auto" selected></option></select>
+      </div>
+
+      <div class="actions" style="justify-content: flex-end;">
+        <button id="btnBuild" class="btn btn-ghost" style="border: 1px solid var(--accent); color: var(--accent);" type="button">Build Model</button>
+      </div>
+
+      <div id="modelSummary" class="result" style="margin-top:15px; display:none;">
+        <b id="modelSummaryText">-</b>
+      </div>
+
+      <div class="actions" style="margin-top: 25px; justify-content: flex-end;">
+        <button class="tab btn btn-primary" data-go="3" type="button">Next: Train Model ➔</button>
+      </div>
+    </section>
+
+    <section class="card page" data-page="2" style="display: none !important;">
+      <div id="weightToggleBtn"><span id="weightIcon"></span></div>
+      <textarea id="w1_input"></textarea><textarea id="b1_input"></textarea>
+      <textarea id="w2_input"></textarea><textarea id="b2_input"></textarea>
+      <button id="btnDumpWeights"></button><button id="btnApplyWeights"></button>
+      <button id="algoTabOverview"></button><button id="algoTabForward"></button>
+      <button id="algoTabLoss"></button><button id="algoTabBackprop"></button><button id="algoTabUpdate"></button>
+    </section>
+
+    <section class="card page" data-page="3">
+      <h2>3. Training Process</h2>
+      
+      <div class="data-stat-row" style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+        <div class="stat-item">Train Loss: <b id="trainLoss" style="color:var(--accent);">-</b></div>
+        <div class="stat-item">Metric: <b id="trainMetric" style="color:var(--accent);">-</b></div>
+      </div>
+
+      <div id="log" class="log" style="height: 200px;"></div>
+      <div style="display: none;"><b id="valLoss"></b></div>
+
+      <div class="actions" style="margin-top:15px; margin-bottom:15px; justify-content: flex-end; align-items: center;">
+        <button id="btnResetLog" class="btn btn-ghost" type="button" style="border: none;">Clear Log</button>
+        <button id="btnTrain" class="btn btn-primary" type="button" style="width: 200px;">Start Training</button>
+      </div>
+
+      <div class="actions" style="margin-top: 25px; justify-content: flex-end;">
+        <button class="tab btn btn-primary" data-go="4" type="button">Next: Visualization ➔</button>
+      </div>
+    </section>
+
+    <section class="card page" data-page="4" id="evaluationCard">
+      <h2>4. Visualization</h2>
+      <div class="muted" style="margin-bottom: 20px; font-size: 0.9rem;">
+        ดูกราฟวิเคราะห์ผลการเรียนรู้ของโมเดล
+      </div>
+
+      <div style="display: flex; gap: 15px; align-items: flex-end; flex-wrap: wrap;">
+        <div class="field" style="flex: 1; min-width: 250px;">
+          <label>เลือกกราฟที่ต้องการแสดง</label>
+          <select id="vizType">
+            <option value="lossCurve" selected>Loss Curve (เส้นประวัติการเทรน)</option>
+            <option value="scatter2d">2D Data Scatter (ดูการกระจายตัว)</option>
+            <option value="decisionBoundary">Decision Boundary (เส้นแบ่งคลาส - Binary)</option>
+            
+            <option value="confusionMatrix" style="display: none;"></option>
+            <option value="predVsTrue" style="display: none;"></option>
+            <option value="accCurve" style="display: none;"></option>
+          </select>
+        </div>
+        <button id="btnRenderViz" class="btn btn-ghost" style="border: 1px solid var(--accent); color: var(--accent); height: 44px; padding: 0 25px;" type="button">Show Chart</button>
+      </div>
+
+      <div class="table-container" style="border: none; overflow: hidden; margin-top: 20px;">
+        <canvas id="vizCanvas" width="900" height="380" style="width:100%; border-radius: 8px; background: #0b1220; border: 1px solid var(--border);"></canvas>
+      </div>
+
+      <div style="display:none;">
+        <button id="btnEvaluate"></button>
+        <button id="btnExportReport"></button>
+        <b id="mAcc"></b><b id="mPrec"></b><b id="mRec"></b><b id="mF1"></b>
+        <b id="mMse"></b><b id="mMae"></b><b id="mR2"></b>
+        <table id="evalTable"></table>
+        <select id="vizX"><option value="auto" selected></option></select>
+        <select id="vizY"><option value="auto" selected></option></select>
+        <input id="vizResolution" type="number" value="150" />
+        <button id="btnClearViz"></button>
+      </div>
+
+      <div class="actions" style="margin-top: 25px; justify-content: flex-end;">
+        <button class="tab btn btn-primary" data-go="5" type="button">Next: Predict ➔</button>
+      </div>
+    </section>
+
+    <section class="card page" data-page="5">
+      <h2>5. Make a Prediction</h2>
+
+      <div id="dynamicPredictInputsContainer" class="field" style="background: rgba(255,255,255,0.02); padding: 20px; border-radius: 8px;">
+        <label class="muted" style="text-align: center;">Upload dataset and complete setup to generate inputs.</label>
+      </div>
+
+      <div class="actions" style="margin-top:20px;">
+        <button id="btnPredict" class="btn btn-primary" type="button" style="width:100%; font-size: 1.1rem; padding: 15px;">Predict Output</button>
+      </div>
+
+      <div id="result" class="result" style="text-align: center; margin-top: 20px; padding: 20px; background: rgba(59,130,246,.15); border: none;">
+        <span class="muted" style="font-size: 1.1rem;">Result:</span> <b style="font-size: 1.5rem;">-</b>
+      </div>
+
+      <div style="display: none;" id="predictDetailsText"></div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
